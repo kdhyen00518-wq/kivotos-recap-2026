@@ -1317,7 +1317,7 @@ function downloadPng() {
 // 9. 2026 한 해 돌아보기 메모리얼 (진행 바 · 단축키 · 모바일 터치/전체화면)
 // ==========================================
 const memorialController = (() => {
-  const DEFAULT_SLIDE_SEC = 6;
+  const DEFAULT_SLIDE_SEC = 10;
   let items = [];
   let idx = 0;
   let isPlaying = true;
