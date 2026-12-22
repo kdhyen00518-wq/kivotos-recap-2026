@@ -1476,6 +1476,62 @@ export const STORIES_2026 = [
     "bgmStartSec": 37,
     "bgmTitle": "Step by Day",
     "featuredStudentIds": []
+  },
+  {
+    "id": "story_2026_42",
+    "category": "외부행사",
+    "title": "5주년 페스티벌",
+    "startDate": "2026-11-07",
+    "endDate": "2026-11-08",
+    "month": "2026-11",
+    "image": "./assets/events/5th1.jpg",
+    "bgmFile": "",
+    "bgmYoutubeId": "LHjOwvjrrVE",
+    "bgmStartSec": 13368,
+    "bgmTitle": "",
+    "featuredStudentIds": []
+  },
+  {
+    "id": "story_2026_43",
+    "category": "외부행사",
+    "title": "5주년 페스티벌",
+    "startDate": "2026-11-07",
+    "endDate": "2026-11-08",
+    "month": "2026-11",
+    "image": "./assets/events/5th2.jpg",
+    "bgmFile": "",
+    "bgmYoutubeId": "LHjOwvjrrVE",
+    "bgmStartSec": 5470,
+    "bgmTitle": "",
+    "featuredStudentIds": []
+  },
+  {
+    "id": "story_2026_44",
+    "category": "외부행사",
+    "title": "5주년 페스티벌",
+    "startDate": "2026-11-07",
+    "endDate": "2026-11-08",
+    "month": "2026-11",
+    "image": "./assets/events/5th3.jpg",
+    "bgmFile": "",
+    "bgmYoutubeId": "LHjOwvjrrVE",
+    "bgmStartSec": 22267,
+    "bgmTitle": "",
+    "featuredStudentIds": []
+  },
+  {
+    "id": "story_2026_45",
+    "category": "외부행사",
+    "title": "키보토스 런 2026",
+    "startDate": "2026-06-14",
+    "endDate": "",
+    "month": "2026-06",
+    "image": "./assets/events/run.jpg",
+    "bgmFile": "",
+    "bgmYoutubeId": "hovGajV-21c",
+    "bgmStartSec": 0,
+    "bgmTitle": "",
+    "featuredStudentIds": []
   }
 ];
 
