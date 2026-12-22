@@ -2,7 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 샬레 연말 결산</title>
   <meta name="description" content="2026년 블루 아카이브 한국 서버 연말 결산 카드 생성기 & 한 해 돌아보기" />
   <meta property="og:type" content="website" />
@@ -287,6 +290,7 @@
           <div class="memorial-top">
             <div class="memorial-bgm-pill" id="memorial-bgm-label">BGM 대기 중</div>
             <div class="memorial-top-btns">
+              <button type="button" id="btn-memorial-fullscreen" class="chip-btn dark">전체화면</button>
               <button type="button" id="btn-memorial-filter" class="chip-btn dark">스토리·노래만</button>
               <button type="button" id="btn-memorial-mute" class="chip-btn dark">음소거</button>
               <button type="button" id="btn-memorial-close" class="chip-btn dark">닫기</button>
