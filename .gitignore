@@ -1,0 +1,10 @@
+﻿# 작업용 데이터 및 스크립트 제외
+tools/
+__pycache__/
+*.pyc
+
+# OS / 에디터 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

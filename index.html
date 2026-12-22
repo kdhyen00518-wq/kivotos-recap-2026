@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 샬레 연말 결산</title>
+  <meta name="description" content="2026년 블루 아카이브 한국 서버 연말 결산 카드 생성기 & 한 해 돌아보기" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 샬레 연말 결산" />
+  <meta property="og:description" content="올해의 학생, 가챠, 총력전·대결전, 스토리, 노래, 밈을 한 장의 결산 카드로 정리해 보세요." />
+  <meta property="og:image" content="https://kdhyen00518-wq.github.io/kivotos-recap-2026/assets/og_thumbnail.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. 입력 뷰 -->
+    <section id="view-form" class="view is-active">
+      <header class="top-bar">
+        <div class="top-brand">
+          <span class="brand-badge">2026 KR</span>
+          <h1>샬레 연말 결산</h1>
+        </div>
+        <div class="top-right">
+          <input id="input-nickname" class="nick-input" type="text" placeholder="선생님 닉네임" maxlength="16" />
+          <button type="button" id="btn-open-memorial-direct" class="chip-btn accent">한 해 돌아보기</button>
+        </div>
+      </header>
+
+      <!-- 상단 2단: 01 올해의 학생 + 02 올해의 가챠 -->
+      <div class="top-dual">
+        <section class="block" data-module="students">
+          <div class="block-bar">
+            <span class="block-title"><b>01</b> 올해의 학생</span>
+            <button type="button" class="skip-btn" data-toggle-module="students">스킵</button>
+          </div>
+          <div class="block-content">
+            <div class="portrait-grid-3">
+              <button type="button" class="visual-slot portrait" data-picker="student" data-slot="favorite">
+                <div class="slot-bg" id="bg-favorite"></div>
+                <div class="slot-scrim"></div>
+                <span class="slot-tag">최애</span>
+                <span class="slot-label" id="label-favorite">선택</span>
+              </button>
+              <button type="button" class="visual-slot portrait" data-picker="student" data-slot="unexpected">
+                <div class="slot-bg" id="bg-unexpected"></div>
+                <div class="slot-scrim"></div>
+                <span class="slot-tag pink">의외의 입덕</span>
+                <span class="slot-label" id="label-unexpected">26~27 학생</span>
+              </button>
+              <button type="button" class="visual-slot portrait" data-picker="student" data-slot="mvp">
+                <div class="slot-bg" id="bg-mvp"></div>
+                <div class="slot-scrim"></div>
+                <span class="slot-tag">최고 일꾼</span>
+                <span class="slot-label" id="label-mvp">선택</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" data-module="gacha">
+          <div class="block-bar">
+            <span class="block-title"><b>02</b> 올해의 가챠</span>
+            <div class="bar-controls">
+              <div class="spark-stepper" title="올해 천장 횟수">
+                <span class="stepper-label">천장</span>
+                <button type="button" id="btn-spark-minus">-</button>
+                <input id="input-spark" type="number" min="0" max="99" value="3" />
+                <button type="button" id="btn-spark-plus">+</button>
+              </div>
+              <button type="button" class="skip-btn" data-toggle-module="gacha">스킵</button>
+            </div>
+          </div>
+          <div class="block-content">
+            <div class="media-grid-2 fill-height">
+              <button type="button" class="visual-slot gacha-slot" data-picker="student" data-slot="luckyPick">
+                <div class="slot-bg" id="bg-luckyPick"></div>
+                <div class="slot-scrim"></div>
+                <span class="slot-tag">최고 비틱</span>
+                <span class="slot-label" id="label-luckyPick">픽업 선택</span>
+              </button>
+              <button type="button" class="visual-slot gacha-slot" data-picker="student" data-slot="painPick">
+                <div class="slot-bg" id="bg-painPick"></div>
+                <div class="slot-scrim"></div>
+                <span class="slot-tag pink">최고 폭사</span>
+                <span class="slot-label" id="label-painPick">픽업 선택</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 03. 총력전 · 대결전 -->
+      <section class="block" data-module="raids">
+        <div class="block-bar">
+          <span class="block-title"><b>03</b> 총력전 · 대결전</span>
+          <div class="bar-controls">
+            <button type="button" id="btn-toggle-raid-expand" class="chip-btn">펼치기</button>
+            <button type="button" class="skip-btn" data-toggle-module="raids">스킵</button>
+          </div>
+        </div>
+        <div class="block-content">
+          <div class="bulk-strip">
+            <button type="button" class="bulk-btn platinum" data-bulk-raid="platinum">
+              전체 플래 <b id="cnt-platinum">0</b>
+            </button>
+            <button type="button" class="bulk-btn gold" data-bulk-raid="gold">
+              전체 골드 <b id="cnt-gold">0</b>
+            </button>
+            <button type="button" class="bulk-btn silver" data-bulk-raid="silver">
+              전체 실버 <b id="cnt-silver">0</b>
+            </button>
+            <button type="button" class="bulk-btn skip" data-bulk-raid="skip">
+              전체 유기 <b id="cnt-skip">0</b>
+            </button>
+          </div>
+          <div class="raid-list" id="raid-list"></div>
+        </div>
+      </section>
+
+      <!-- 04. 올해의 스토리 -->
+      <section class="block" data-module="story">
+        <div class="block-bar">
+          <span class="block-title"><b>04</b> 올해의 스토리</span>
+          <button type="button" class="skip-btn" data-toggle-module="story">스킵</button>
+        </div>
+        <div class="block-content">
+          <div class="media-grid-2">
+            <button type="button" class="visual-slot banner" data-picker="story-main">
+              <div class="slot-bg" id="bg-bestMain"></div>
+              <div class="slot-scrim"></div>
+              <span class="slot-tag">메인 스토리</span>
+              <span class="slot-label" id="label-bestMain">메인 스토리 선택</span>
+            </button>
+            <button type="button" class="visual-slot banner" data-picker="story-event">
+              <div class="slot-bg" id="bg-bestEvent"></div>
+              <div class="slot-scrim"></div>
+              <span class="slot-tag pink">이벤트 스토리</span>
+              <span class="slot-label" id="label-bestEvent">이벤트 선택</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+<!-- 05. 올해의 노래 & 06. 올해의 밈 & 07. 2027 기대 학생 -->
+      <div class="bottom-triple">
+        <section class="block" data-module="song">
+          <div class="block-bar">
+            <span class="block-title"><b>05</b> 올해의 노래</span>
+            <button type="button" class="skip-btn" data-toggle-module="song">스킵</button>
+          </div>
+          <div class="block-content">
+            <button type="button" class="visual-slot banner" data-picker="song">
+              <div class="slot-bg" id="bg-song"></div>
+              <div class="slot-scrim"></div>
+              <span class="slot-tag">SONG</span>
+              <span class="slot-label" id="label-song">노래 선택</span>
+            </button>
+            <input id="input-custom-song" class="flush-input" type="text" placeholder="목록에 없으면 직접 입력 (우선 적용)" maxlength="36" />
+          </div>
+        </section>
+
+        <section class="block" data-module="meme">
+          <div class="block-bar">
+            <span class="block-title"><b>06</b> 올해의 밈</span>
+            <button type="button" class="skip-btn" data-toggle-module="meme">스킵</button>
+          </div>
+          <div class="block-content">
+            <button type="button" class="visual-slot banner" data-picker="meme">
+              <div class="slot-bg" id="bg-meme"></div>
+              <div class="slot-scrim"></div>
+              <span class="slot-tag pink">MEME</span>
+              <span class="slot-label" id="label-meme">밈 선택</span>
+            </button>
+            <input id="input-custom-meme" class="flush-input" type="text" placeholder="목록에 없으면 직접 입력 (우선 적용)" maxlength="32" />
+          </div>
+        </section>
+
+        <section class="block" data-module="wish">
+          <div class="block-bar">
+            <span class="block-title"><b>07</b> 2027 기대 학생</span>
+            <button type="button" class="skip-btn" data-toggle-module="wish">스킵</button>
+          </div>
+          <div class="block-content">
+            <button type="button" class="visual-slot banner wish-slot" data-picker="student" data-slot="nextWish">
+              <div class="slot-bg" id="bg-nextWish"></div>
+              <div class="slot-scrim"></div>
+              <span class="slot-tag">WAITING 2027</span>
+              <span class="slot-label" id="label-nextWish">미래시 · NPC 선택</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="submit-bar">
+        <button type="button" id="btn-start-slides" class="btn primary">결산 슬라이드 보기</button>
+        <button type="button" id="btn-direct-card" class="btn secondary">요약 카드 바로 생성</button>
+      </div>
+    </section>
+
+    <!-- 2. 개인 결산 슬라이드 뷰 (풀스크린) -->
+    <section id="view-recap" class="view">
+      <div class="recap-stage">
+        <div class="slide-bg-layer" id="slide-bg-layer"></div>
+        <div class="slide-bg-scrim"></div>
+
+        <div class="recap-inner">
+          <div class="progress-segments" id="recap-progress"></div>
+
+          <div class="recap-topbar">
+            <span class="recap-step" id="recap-step-label">01 / 06</span>
+            <div class="recap-top-btns">
+              <button type="button" id="btn-back-form" class="chip-btn dark">수정</button>
+              <button type="button" id="btn-skip-to-card" class="chip-btn dark accent-fill">요약 카드</button>
+            </div>
+          </div>
+
+          <div class="recap-body" id="recap-body"></div>
+
+          <div class="recap-nav">
+            <button type="button" id="btn-prev-slide" class="btn dark-ghost">이전</button>
+            <button type="button" id="btn-next-slide" class="btn sky-solid">다음</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bento Grid 고해상도 요약 카드 뷰 -->
+    <section id="view-card" class="view">
+      <div class="result-layout">
+        <div class="canvas-panel">
+          <canvas id="summary-canvas" width="1080" height="1200"></canvas>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-head">
+            <span class="brand-badge">2026 RECAP</span>
+            <h2>최종 결산 카드</h2>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-label">카드 테마</div>
+            <div class="skin-bar" id="skin-bar">
+              <button type="button" data-skin="arona" class="is-selected">아로나</button>
+              <button type="button" data-skin="plana">플라나</button>
+              <button type="button" data-skin="receipt">영수증</button>
+              <button type="button" data-skin="momotalk">모모톡</button>
+            </div>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" id="btn-download-png" class="btn primary">고화질 PNG 저장</button>
+            <button type="button" id="btn-open-memorial" class="btn memorial-btn">2026 한 해 돌아보기 (이벤트 · BGM)</button>
+            <div class="panel-sub-actions">
+              <button type="button" id="btn-replay-slides" class="btn secondary">슬라이드 다시 보기</button>
+              <button type="button" id="btn-edit-again" class="btn secondary">내용 수정</button>
+            </div>
+          </div>
+
+          <p class="mobile-hint">저장 버튼이 막힌 인앱 브라우저에서는 아래 이미지를 길게 눌러 저장하세요.</p>
+          <img id="fallback-preview" class="fallback-preview" alt="결산 카드 미리보기" />
+        </aside>
+      </div>
+    </section>
+
+<!-- 4. 2026 한 해 돌아보기 메모리얼 뷰 (풀스크린) -->
+    <section id="view-memorial" class="view">
+      <div class="memorial-stage" id="memorial-stage">
+        <div class="memorial-bg" id="memorial-bg"></div>
+        <div class="memorial-overlay"></div>
+
+        <!-- 모바일 좌우 터치 피드백 -->
+        <div id="memorial-tap-left" class="memorial-tap-hint left" aria-hidden="true">‹</div>
+        <div id="memorial-tap-right" class="memorial-tap-hint right" aria-hidden="true">›</div>
+
+        <div class="memorial-ui">
+          <!-- 상단 남은 시간 진행 바 -->
+          <div class="memorial-timer-wrap" id="memorial-timer-wrap">
+            <div class="memorial-timer-track">
+              <div id="memorial-timer-fill" class="memorial-timer-fill"></div>
+            </div>
+            <span id="memorial-timer-text" class="memorial-timer-text">6.0초</span>
+          </div>
+
+          <div class="memorial-top">
+            <div class="memorial-bgm-pill" id="memorial-bgm-label">BGM 대기 중</div>
+            <div class="memorial-top-btns">
+              <button type="button" id="btn-memorial-filter" class="chip-btn dark">스토리·노래만</button>
+              <button type="button" id="btn-memorial-mute" class="chip-btn dark">음소거</button>
+              <button type="button" id="btn-memorial-close" class="chip-btn dark">닫기</button>
+            </div>
+          </div>
+
+          <div class="memorial-center" id="memorial-center"></div>
+
+          <div class="memorial-bottom">
+            <div class="memorial-controls">
+              <button type="button" id="btn-memorial-prev" class="chip-btn dark">이전</button>
+              <button type="button" id="btn-memorial-play" class="chip-btn dark">일시정지</button>
+              <button type="button" id="btn-memorial-next" class="chip-btn dark">다음</button>
+              <div class="memorial-speed" title="슬라이드 자동 전환 간격 (2~30초)">
+                <span class="memorial-speed-label">전환</span>
+                <button type="button" id="btn-memorial-sec-down" class="chip-btn dark">-</button>
+                <span id="memorial-speed-val" class="memorial-speed-val">6초</span>
+                <button type="button" id="btn-memorial-sec-up" class="chip-btn dark">+</button>
+              </div>
+              <span class="memorial-hint-pc">Space 일시정지 · ←→ 이동 · ↑↓ 시간 · M 음소거 · Esc 닫기</span>
+              <span class="memorial-hint-mobile">좌우 터치·스와이프로 이동</span>
+            </div>
+            <div class="memorial-timeline" id="memorial-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section><!-- 하단 저작권 고지 및 밈 이미지 출처 -->
+    <footer class="site-footer">
+      <p class="copyright-text">
+        This is just a non-commercial fan site of mobile game Blue Archive,<br />
+        And all copyright of Blue Archive belongs to NEXON Korea Corp. &amp; NEXON GAMES Co., Ltd. &amp; YOSTAR, Inc.
+      </p>
+      <details id="meme-credits-box" class="credits-details" style="display:none;">
+        <summary>밈 이미지 출처 (<span id="meme-credits-count">0</span>)</summary>
+        <ul id="meme-credits-list" class="credits-list"></ul>
+      </details>
+    </footer>
+  </div>
+
+  <!-- 통합 비주얼 선택 모달 -->
+  <div id="picker-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modal-title">선택</h3>
+        <div class="modal-head-actions">
+          <button type="button" id="modal-pickup-mode" class="chip-btn accent" style="display:none;">전체 학생 보기</button>
+          <button type="button" id="modal-clear-slot" class="chip-btn">해제</button>
+          <button type="button" id="modal-close" class="chip-btn">닫기</button>
+        </div>
+      </div>
+      <div class="modal-search">
+        <input id="modal-search-input" type="text" placeholder="이름 또는 초성 검색" autocomplete="off" />
+      </div>
+      <div class="modal-scroll">
+        <div id="modal-grid" class="modal-grid"></div>
+      </div>
+    </div>
+  </div>
+
+<!-- 최소화 YouTube · BGM 오디오 바 -->
+  <div id="yt-audio-bar" class="yt-audio-bar" aria-hidden="true">
+    <div id="yt-video-box" class="yt-video-box">
+      <div id="yt-iframe-mount"></div>
+    </div>
+    <div class="yt-bar-row">
+      <button type="button" id="yt-bar-toggle" class="yt-bar-btn" title="재생 / 일시정지">■</button>
+      <div class="yt-bar-meta">
+        <span id="yt-bar-title" class="yt-bar-title">대기 중</span>
+        <span id="yt-bar-status" class="yt-bar-status"></span>
+      </div>
+      <button type="button" id="yt-bar-video" class="yt-bar-btn" title="영상 펼치기 / 접기">영상</button>
+      <button type="button" id="yt-bar-mute" class="yt-bar-btn" title="음소거">음량</button>
+      <a id="yt-bar-link" class="yt-bar-btn" href="#" target="_blank" rel="noopener" title="YouTube에서 보기">↗</a>
+      <button type="button" id="yt-bar-close" class="yt-bar-btn" title="정지 및 닫기">×</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
