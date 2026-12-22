@@ -1878,3 +1878,249 @@ body.is-fullscreen-mode .yt-audio-bar {
     display: inline-block;
   }
 }
+
+/* ==========================================
+   모바일 세로(결산 잘림 방지) & 가로(메모리얼·오디오 바 최적화)
+   ========================================== */
+
+/* 모바일 풀스크린 뷰에서는 바깥 흰 여백·테두리 제거해 화면 최대 활용 */
+@media (max-width: 960px) {
+  .app-shell.is-fullscreen {
+    padding: 0;
+  }
+  .app-shell.is-fullscreen .recap-stage,
+  .app-shell.is-fullscreen .memorial-stage {
+    border: none;
+  }
+}
+
+/* 1) 모바일 세로: 올해의 학생 TOP 3 & 가챠·스토리 100% 한 화면 맞춤 */
+@media (max-width: 640px) and (orientation: portrait) {
+  .recap-inner {
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  }
+  .progress-segments {
+    margin-bottom: 8px;
+  }
+  .recap-topbar {
+    margin-bottom: 6px;
+  }
+  .recap-body {
+    justify-content: flex-start;
+    padding: 2px 0 8px;
+    overflow-y: auto;
+  }
+  .slide-kicker {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .slide-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* 3명 카드가 남은 높이를 균등 분할해 최고 일꾼 잘림 방지 */
+  .slide-visual-grid-3 {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .slide-visual-grid-3 .slide-poster-card.portrait {
+    height: 100%;
+    min-height: 102px;
+  }
+
+  /* 2장 카드(가챠·스토리)도 남은 높이에 맞춰 균등 분할 */
+  .slide-visual-grid-2 {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .slide-visual-grid-2 .slide-poster-card.banner,
+  .slide-visual-grid-2 .slide-poster-card.hero {
+    height: 100%;
+    min-height: 130px;
+  }
+
+  /* 단독 카드(노래·밈·기대학생) */
+  .recap-body > .slide-poster-card.banner,
+  .recap-body > .slide-poster-card.hero {
+    flex: 1;
+    min-height: 200px;
+    max-height: 360px;
+  }
+
+  .slide-poster-overlay {
+    padding: 10px 12px;
+  }
+  .slide-poster-overlay > div {
+    font-size: 18px !important;
+  }
+
+  /* 모바일 세로 메모리얼에서 오디오 바가 픽업 카드를 가리지 않도록 여유 확보 */
+  body.is-memorial-active.has-active-audio .memorial-center {
+    margin-bottom: 58px;
+  }
+}
+
+/* 2) 모바일 가로 모드: 한 해 돌아보기 압축 레이아웃 & 오디오 바 상단 좌측 도킹 */
+@media (max-height: 520px) and (orientation: landscape) {
+  .memorial-ui {
+    padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  }
+  .memorial-timer-wrap {
+    margin-bottom: 6px;
+  }
+  .memorial-top {
+    flex-wrap: nowrap;
+    min-height: 30px;
+  }
+  .memorial-top-btns {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .memorial-top-btns .chip-btn,
+  .memorial-controls .chip-btn {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .memorial-bgm-pill {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    max-width: 44vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .memorial-center {
+    flex: 1;
+    min-height: 0;
+    margin: 4px 0 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+  .memorial-date,
+  .memorial-highlight {
+    font-size: 11px;
+    padding: 2px 7px;
+    margin-bottom: 4px;
+  }
+  .memorial-title {
+    font-size: clamp(18px, 3vw, 24px);
+    line-height: 1.2;
+  }
+  .memorial-sub {
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  /* 픽업 카드를 1줄 가로 스크롤로 고정해 하단 컨트롤 바 밀림 방지 */
+  .memorial-pickups {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+  .memorial-pickups-label {
+    font-size: 10.5px;
+    margin-bottom: 5px;
+  }
+  .memorial-pickup-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .memorial-pickup-card {
+    flex: 0 0 auto;
+    padding: 3px 8px 3px 3px;
+    gap: 6px;
+  }
+  .memorial-pickup-card img {
+    width: 28px;
+    height: 34px;
+  }
+  .memorial-pickup-name {
+    font-size: 11.5px;
+  }
+  .memorial-pickup-sub {
+    font-size: 9.5px;
+  }
+
+  .memorial-controls {
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .timeline-dot {
+    height: 6px;
+  }
+
+  /* 오디오 바를 좌측 상단(BGM 라벨 위치)으로 이동 -> 픽업 카드 겹침 완전 제거 */
+  body.is-memorial-active.has-active-audio .memorial-bgm-pill {
+    visibility: hidden;
+  }
+  body.is-memorial-active .yt-audio-bar {
+    top: 24px;
+    left: max(14px, env(safe-area-inset-left));
+    right: auto;
+    bottom: auto;
+    width: auto;
+    max-width: calc(100vw - 295px);
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  body.is-memorial-active .yt-bar-row {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  body.is-memorial-active .yt-bar-btn {
+    height: 22px;
+    min-width: 22px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+  body.is-memorial-active .yt-bar-title {
+    font-size: 11px;
+  }
+  body.is-memorial-active .yt-bar-status {
+    display: none;
+  }
+  body.is-memorial-active .yt-audio-bar.is-video-open .yt-video-box {
+    margin-bottom: 0;
+    margin-top: 6px;
+    width: 220px;
+  }
+
+  /* 결산 슬라이드(#view-recap) 가로 모드도 3열 유지해 한눈에 보이게 조정 */
+  .recap-inner {
+    padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  }
+  .slide-title {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .slide-visual-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .slide-visual-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .slide-poster-card.portrait,
+  .slide-poster-card.banner,
+  .slide-poster-card.hero {
+    height: min(48dvh, 210px);
+  }
+  .recap-nav .btn {
+    height: 36px;
+    font-size: 13px;
+  }
+}
