@@ -563,7 +563,8 @@ const allEntitiesById = new Map([
 ]);
 
 const MAIN_STORIES = STORIES_2026.filter((s) => s.category === "메인스토리");
-const EVENT_STORIES = STORIES_2026.filter((s) => s.category !== "메인스토리");
+const NON_EVENT_STORY_CATEGORIES = new Set(["메인스토리", "외부행사", "오프라인"]);
+const EVENT_STORIES = STORIES_2026.filter((s) => !NON_EVENT_STORY_CATEGORIES.has(s.category));
 
 // ==========================================
 // 4. 앱 상태 & 픽업 유틸리티
@@ -1404,7 +1405,7 @@ const memorialController = (() => {
       bgmStartSec: s.bgmStartSec || 0,
       bgmTitle: s.bgmTitle || s.title,
       subHtml: "",
-      pickups: getPickupsForStory(s),
+      pickups: s.category === "외부행사" || s.category === "오프라인" ? [] : getPickupsForStory(s),
     }));
 
     const songItems = SONGS_2026.map((s) => ({
