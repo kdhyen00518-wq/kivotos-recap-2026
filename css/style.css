@@ -1653,7 +1653,7 @@ body.is-fullscreen-mode .yt-audio-bar {
 
 /* 메모리얼 슬라이드 전환 시간 조절 & 줌인 시간 동기화 */
 .memorial-bg.is-animating {
-  animation: kenBurns var(--memorial-duration, 6s) ease-out forwards;
+  animation: kenBurns var(--memorial-duration, 10s) ease-out forwards;
 }
 
 .memorial-controls {
