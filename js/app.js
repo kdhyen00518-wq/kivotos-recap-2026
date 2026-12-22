@@ -110,6 +110,62 @@ function renderMemeCreditsFooter() {
 }
 
 // ==========================================
+// 1-2. 모바일 브라우저 주소창 숨김용 Fullscreen API 헬퍼
+// ==========================================
+const fullscreenHelper = (() => {
+  const isTouchMobile = () =>
+    window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 960;
+
+  function getEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isSupported() {
+    const el = document.documentElement;
+    return Boolean(el.requestFullscreen || el.webkitRequestFullscreen);
+  }
+
+  function enter() {
+    if (getEl() || !isSupported()) return;
+    const el = document.documentElement;
+    try {
+      const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch {}
+  }
+
+  function exit() {
+    if (!getEl()) return;
+    try {
+      const p = document.exitFullscreen
+        ? document.exitFullscreen()
+        : document.webkitExitFullscreen?.();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch {}
+  }
+
+  function toggle() {
+    if (getEl()) exit();
+    else enter();
+  }
+
+  function syncButton() {
+    const btn = $("#btn-memorial-fullscreen");
+    if (!btn) return;
+    if (!isSupported()) {
+      btn.style.display = "none";
+      return;
+    }
+    btn.textContent = getEl() ? "창모드" : "전체화면";
+  }
+
+  document.addEventListener("fullscreenchange", syncButton);
+  document.addEventListener("webkitfullscreenchange", syncButton);
+
+  return { enter, exit, toggle, syncButton, isTouchMobile };
+})();
+
+// ==========================================
 // 2. 통합 YouTube + 로컬 오디오 컨트롤러 (최소화 오디오 바)
 // ==========================================
 const mediaPlayer = (() => {
@@ -152,17 +208,21 @@ const mediaPlayer = (() => {
       const mount = $("#yt-iframe-mount");
       if (!mount) return;
 
+      const playerVars = {
+        autoplay: 0,
+        controls: 1,
+        rel: 0,
+        playsinline: 1,
+        modestbranding: 1,
+      };
+      if (window.location.protocol.startsWith("http")) {
+        playerVars.origin = window.location.origin;
+      }
+
       ytPlayer = new window.YT.Player("yt-iframe-mount", {
         width: "240",
         height: "135",
-        playerVars: {
-          autoplay: 0,
-          controls: 1,
-          rel: 0,
-          playsinline: 1,
-          modestbranding: 1,
-          origin: window.location.protocol.startsWith("http") ? window.location.origin : undefined,
-        },
+        playerVars,
         events: {
           onReady: () => {
             ytReady = true;
@@ -256,6 +316,8 @@ const mediaPlayer = (() => {
   function updateBarUI(statusText = "", isError = false) {
     const bar = $("#yt-audio-bar");
     if (!bar) return;
+
+    document.body.classList.toggle("has-active-audio", Boolean(currentTrack));
 
     if (!currentTrack) {
       bar.classList.remove("is-visible", "is-video-open");
@@ -711,6 +773,7 @@ function switchView(viewId) {
   const isFullscreen = viewId === "view-recap" || viewId === "view-memorial";
   $(".app-shell").classList.toggle("is-fullscreen", isFullscreen);
   document.body.classList.toggle("is-fullscreen-mode", isFullscreen);
+  document.body.classList.toggle("is-memorial-active", viewId === "view-memorial");
 
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -1251,7 +1314,7 @@ function downloadPng() {
 }
 
 // ==========================================
-// 9. 2026 한 해 돌아보기 메모리얼 (진행 바 · 단축키 · 모바일 터치/스와이프)
+// 9. 2026 한 해 돌아보기 메모리얼 (진행 바 · 단축키 · 모바일 터치/전체화면)
 // ==========================================
 const memorialController = (() => {
   const DEFAULT_SLIDE_SEC = 6;
@@ -1506,7 +1569,7 @@ const memorialController = (() => {
     }
   });
 
-  // 모바일 좌우 터치 & 스와이프 바인딩
+  // 모바일 좌우 터치 & 스와이프 바인딩 (픽업 가로 스크롤 영역은 자동 제외)
   function bindTouchNavigation() {
     const stage = $("#memorial-stage") || $(".memorial-stage");
     if (!stage) return;
@@ -1525,7 +1588,9 @@ const memorialController = (() => {
         }
         const target = e.target;
         ignoreTouch = Boolean(
-          target.closest("button, a, input, select, .memorial-top, .memorial-bottom, .yt-audio-bar")
+          target.closest(
+            "button, a, input, select, .memorial-top, .memorial-bottom, .memorial-pickup-strip, .yt-audio-bar"
+          )
         );
         if (ignoreTouch) return;
 
@@ -1586,6 +1651,8 @@ const memorialController = (() => {
       switchView("view-memorial");
       render();
       startTimer(true);
+      fullscreenHelper.syncButton();
+      if (fullscreenHelper.isTouchMobile()) fullscreenHelper.enter();
     },
     next() {
       if (!items.length) return;
@@ -1638,6 +1705,7 @@ const memorialController = (() => {
     stop() {
       cancelAnimationFrame(rafId);
       mediaPlayer.stop();
+      fullscreenHelper.exit();
     },
     bindTouchNavigation,
   };
@@ -1660,6 +1728,7 @@ function playFromButton(btn) {
 function bindEvents() {
   mediaPlayer.bindBarEvents();
   memorialController.bindTouchNavigation();
+  fullscreenHelper.syncButton();
 
   document.querySelectorAll("[data-toggle-module]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1847,6 +1916,7 @@ function bindEvents() {
     syncInputs();
     memorialController.open();
   });
+  $("#btn-memorial-fullscreen")?.addEventListener("click", () => fullscreenHelper.toggle());
   $("#btn-memorial-prev").addEventListener("click", () => memorialController.prev());
   $("#btn-memorial-next").addEventListener("click", () => memorialController.next());
   $("#btn-memorial-play").addEventListener("click", () => memorialController.togglePlay());
