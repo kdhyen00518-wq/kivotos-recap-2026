@@ -676,7 +676,9 @@ function getPickupsForStory(story) {
 }
 
 function getNickname() {
-  return state.nickname.trim() || "샬레 선생님";
+  const raw = state.nickname.trim();
+  if (!raw) return "샬레 선생님";
+  return raw.endsWith("선생님") ? raw : `${raw} 선생님`;
 }
 
 function getRaidCounts() {
@@ -1083,7 +1085,7 @@ function buildDynamicSlides() {
       kicker: "2026 SCHALE ANNUAL REPORT · KR",
       bgImage: p.students.favorite?.img || p.story.bestEvent?.image || "",
       html: `
-        <h2 class="slide-title">${escapeHtml(p.nickname)}님,<br>2026년도 수고 많으셨습니다.</h2>
+        <h2 class="slide-title">${escapeHtml(p.nickname)},<br>2026년도 수고 많으셨습니다.</h2>
         <div class="slide-glass-panel">
           <div style="font-size:13px;font-weight:800;color:#38bdf8;">SCHALE REPORT TARGET</div>
           <div style="font-size:36px;font-weight:900;margin-top:6px;">${escapeHtml(p.nickname)}</div>
